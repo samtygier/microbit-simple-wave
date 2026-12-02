@@ -13,8 +13,8 @@ input.onButtonPressed(Button.A, function () {
     basic.clearScreen()
 })
 function flash () {
-    pins.digitalWritePin(DigitalPin.P8, 1)
     music.play(music.tonePlayable(1000, music.beat(BeatFraction.Whole)), music.PlaybackMode.InBackground)
+    haptibit.playEffect(HapticEffect.Alert750)
     basic.showLeds(`
         # # # # #
         # # # # #
@@ -24,7 +24,6 @@ function flash () {
         `)
     basic.pause(1000)
     basic.clearScreen()
-    pins.digitalWritePin(DigitalPin.P8, 0)
 }
 input.onButtonPressed(Button.B, function () {
     if (id == 1) {
